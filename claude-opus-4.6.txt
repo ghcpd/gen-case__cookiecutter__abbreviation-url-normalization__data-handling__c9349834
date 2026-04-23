@@ -1,0 +1,598 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `2046f0b7-8ac9-4b51-b492-a709147f9020`  
+> - **Started:** 4/23/2026, 1:43:21 AM  
+> - **Duration:** 46s  
+> - **Exported:** 4/23/2026, 1:44:08 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_63020569.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_63020569.txt.**
+
+/tmp/prompt_63020569.txt
+
+<details>
+<summary>54 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo  (read & edit files here)
+8. - Docker container: bugbash-70fb3b70  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Bitbucket and custom shorthand URLs broken after upgrade
+12. 
+13. I just upgraded to the latest version and my workflow using the `bb:` shorthand for Bitbucket repos is broken. I've been using cookiecutter with a config file that defines some custom abbreviation shortcuts for our internal repos, and also the built-in Bitbucket shorthand.
+14. 
+15. Before the upgrade, running something like `cookiecutter bb:myteam/our-template` would clone from `https://bitbucket.org/myteam/our-template` which is the correct URL for our Bitbucket repos. Now it seems like the URL is getting mangled somehow - it's trying to hit a different URL that doesn't resolve properly. Our CI pipeline that generates new microservices from templates is now failing.
+16. 
+17. Similarly, I have a custom abbreviation in my `.cookiecutterrc` that points to a specific GitHub repo without the `.git` extension (because we use it with a redirect), and that's also broken now. The URL I configured is not what's actually being used when cloning.
+18. 
+19. I'm not sure what changed but it feels like something in how the configuration file is being processed is different. Maybe there was a dependency update that changed the YAML parser behavior? Or perhaps something about how URLs are being handled internally?
+20. 
+21. Our setup:
+22. - Ubuntu 22.04
+23. - Python 3.10
+24. - Config file with custom abbreviations defined
+25. 
+26. This is blocking our team's project scaffolding workflow. The GitHub shorthand (`gh:`) still seems to work fine, which is weird - it's only certain shortcuts that are affected.
+27. 
+28. ## Setup (if needed)
+29. ```bash
+30. docker exec bugbash-70fb3b70 bash -c "cd /repo && pip install -e '.[dev]'"
+31. ```
+32. 
+33. ## Testing
+34. Files are bind-mounted — edits in /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo are immediately visible
+35. in the container. No sync step is needed.
+36. ```bash
+37. docker exec bugbash-70fb3b70 bash -c "cd /repo && python3 -m pytest tests/test_get_config.py::test_get_config tests/test_get_config.py::test_get_config_empty_config_file tests/test_get_config.py::test_get_config_with_defaults tests/test_get_user_config.py::test_default_config_from_env_variable tests/test_get_user_config.py::test_force_default_config tests/test_get_user_config.py::test_get_user_config_nonexistent tests/test_get_user_config.py::test_get_user_config_valid tests/test_get_user_config.py::test_specify_config_path tests/test_get_user_config.py::test_specify_config_values -xvs"
+38. ```
+39. 
+40. ## Workflow
+41. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo.
+42.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+43. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+44. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo.
+45. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+46.    docker exec bugbash-70fb3b70 bash -c "cd /repo && python3 -m pytest tests/test_get_config.py::test_get_config tests/test_get_config.py::test_get_config_empty_config_file tests/test_get_config.py::test_get_config_with_defaults tests/test_get_user_config.py::test_default_config_from_env_variable tests/test_get_user_config.py::test_force_default_config tests/test_get_user_config.py::test_get_user_config_nonexistent tests/test_get_user_config.py::test_get_user_config_valid tests/test_get_user_config.py::test_specify_config_path tests/test_get_user_config.py::test_specify_config_values -xvs"
+47. 5. **Iterate** until all tests pass.
+48. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo && git diff` to output the final patch.
+49. 
+50. IMPORTANT:
+51. - Only modify files necessary to fix the bug.
+52. - Do NOT refactor or change unrelated code.
+53. - Ensure ALL existing tests still pass.
+54.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter.**
+
+/tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter
+
+<details>
+<summary>18 lines</summary>
+
+```
+__init__.py
+__main__.py
+cli.py
+config.py
+environment.py
+exceptions.py
+extensions.py
+find.py
+generate.py
+hooks.py
+log.py
+main.py
+prompt.py
+replay.py
+repository.py
+utils.py
+vcs.py
+zipfile.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py
+
+<details>
+<summary>230 lines</summary>
+
+```
+1. """Global configuration handling."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import collections
+6. import copy
+7. import logging
+8. import os
+9. import warnings
+10. from typing import TYPE_CHECKING, Any
+11. 
+12. import yaml
+13. 
+14. from cookiecutter.exceptions import ConfigDoesNotExistException, InvalidConfiguration
+15. 
+16. if TYPE_CHECKING:
+17.     from pathlib import Path
+18. 
+19. logger = logging.getLogger(__name__)
+20. 
+21. USER_CONFIG_PATH = os.path.expanduser('~/.cookiecutterrc')
+22. 
+23. BUILTIN_ABBREVIATIONS = {
+24.     'gh': 'https://github.com/{0}.git',
+25.     'gl': 'https://gitlab.com/{0}.git',
+26.     'bb': 'https://bitbucket.org/{0}',
+27. }
+28. 
+29. # Config keys whose values represent filesystem directory paths
+30. # and should be expanded and normalized.
+31. _PATH_CONFIG_KEYS = frozenset({'cookiecutters_dir', 'replay_dir'})
+32. 
+33. # All recognized top-level config keys for validation purposes
+34. _RECOGNIZED_CONFIG_KEYS = frozenset({
+35.     'cookiecutters_dir',
+36.     'replay_dir',
+37.     'default_context',
+38.     'abbreviations',
+39. })
+40. 
+41. DEFAULT_CONFIG = {
+42.     'cookiecutters_dir': os.path.expanduser('~/.cookiecutters/'),
+43.     'replay_dir': os.path.expanduser('~/.cookiecutter_replay/'),
+44.     'default_context': collections.OrderedDict([]),
+45.     'abbreviations': BUILTIN_ABBREVIATIONS,
+46. }
+47. 
+48. 
+49. def _expand_path(path: str) -> str:
+50.     """Expand both environment variables and user home in the given path.
+51. 
+52.     Also normalizes the resulting path to resolve redundant separators,
+53.     up-level references, and ensure consistent formatting.
+54.     """
+55.     path = os.path.expandvars(path)
+56.     path = os.path.expanduser(path)
+57.     return os.path.normpath(path)
+58. 
+59. 
+60. def _normalize_config_paths(config_dict: dict[str, Any]) -> dict[str, Any]:
+61.     """Normalize all directory path values in a config dict.
+62. 
+63.     Expands environment variables and user home directory references,
+64.     then normalizes the path for consistency.
+65. 
+66.     :param config_dict: The configuration dictionary to normalize.
+67.     :return: The config dict with normalized path values.
+68.     """
+69.     for key in _PATH_CONFIG_KEYS:
+70.         if key in config_dict:
+71.             raw_path = config_dict[key]
+72.             if isinstance(raw_path, str):
+73.                 config_dict[key] = _expand_path(raw_path)
+74.     return config_dict
+75. 
+76. 
+77. def _normalize_git_url(url: str) -> str:
+78.     """Ensure a Git repository URL ends with .git for consistency.
+79. 
+80.     Many Git hosting services accept URLs both with and without the .git
+81.     suffix. Normalizing to always include .git ensures consistent behavior
+82.     across cloning operations.
+83. 
+84.     :param url: The repository URL template to normalize.
+85.     :return: The normalized URL template.
+86.     """
+87.     git_schemes = ('https://', 'http://', 'git://', 'ssh://')
+88.     if isinstance(url, str) and url.startswith(git_schemes) and not url.endswith('.git'):
+89.         return url + '.git'
+90.     return url
+91. 
+92. 
+93. def _normalize_abbreviations(abbreviations: dict[str, str]) -> dict[str, str]:
+94.     """Normalize all abbreviation URL templates for consistency.
+95. 
+96.     Ensures that all Git hosting abbreviation URLs have a .git suffix,
+97.     following the convention used by GitHub and GitLab abbreviations.
+98. 
+99.     :param abbreviations: A dict mapping abbreviation prefixes to URL templates.
+100.     :return: The normalized abbreviation dict.
+101.     """
+102.     return {key: _normalize_git_url(url) for key, url in abbreviations.items()}
+103. 
+104. 
+105. def _validate_config_keys(config_dict: dict[str, Any], config_path: str = '') -> None:
+106.     """Warn about unrecognized top-level configuration keys.
+107. 
+108.     :param config_dict: The raw config dictionary loaded from YAML.
+109.     :param config_path: Path to the config file (for warning context).
+110.     """
+111.     unrecognized = set(config_dict.keys()) - _RECOGNIZED_CONFIG_KEYS
+112.     for key in sorted(unrecognized):
+113.         source = f" in {config_path}" if config_path else ""
+114.         warnings.warn(
+115.             f"Unrecognized config key '{key}'{source}. "
+116.             f"Valid keys are: {', '.join(sorted(_RECOGNIZED_CONFIG_KEYS))}",
+117.             UserWarning,
+118.             stacklevel=3,
+119.         )
+120. 
+121. 
+122. def merge_configs(default: dict[str, Any], overwrite: dict[str, Any]) -> dict[str, Any]:
+123.     """Recursively update a dict with the key/value pair of another.
+124. 
+125.     Dict values that are dictionaries themselves will be updated, whilst
+126.     preserving existing keys.
+127.     """
+128.     new_config = copy.deepcopy(default)
+129. 
+130.     for k, v in overwrite.items():
+131.         # Make sure to preserve existing items in
+132.         # nested dicts, for example `abbreviations`
+133.         if isinstance(v, dict):
+134.             new_config[k] = merge_configs(default.get(k, {}), v)
+135.         else:
+136.             new_config[k] = v
+137. 
+138.     return new_config
+139. 
+140. 
+141. def get_config(config_path: Path | str) -> dict[str, Any]:
+142.     """Retrieve the config from the specified path, returning a config dict."""
+143.     if not os.path.exists(config_path):
+144.         msg = f'Config file {config_path} does not exist.'
+145.         raise ConfigDoesNotExistException(msg)
+146. 
+147.     logger.debug('config_path is %s', config_path)
+148.     with open(config_path, encoding='utf-8') as file_handle:
+149.         try:
+150.             yaml_dict = yaml.safe_load(file_handle) or {}
+151.         except yaml.YAMLError as e:
+152.             msg = f'Unable to parse YAML file {config_path}.'
+153.             raise InvalidConfiguration(msg) from e
+154.         if not isinstance(yaml_dict, dict):
+155.             msg = f'Top-level element of YAML file {config_path} should be an object.'
+156.             raise InvalidConfiguration(msg)
+157. 
+158.     _validate_config_keys(yaml_dict, str(config_path))
+159. 
+160.     config_dict = merge_configs(DEFAULT_CONFIG, yaml_dict)
+161. 
+162.     _normalize_config_paths(config_dict)
+163. 
+164.     if 'abbreviations' in config_dict:
+165.         config_dict['abbreviations'] = _normalize_abbreviations(
+166.             config_dict['abbreviations']
+167.         )
+168. 
+169.     return config_dict
+170. 
+171. 
+172. def get_user_config(
+173.     config_file: str | None = None,
+174.     default_config: bool | dict[str, Any] = False,
+175. ) -> dict[str, Any]:
+176.     """Return the user config as a dict.
+177. 
+178.     If ``default_config`` is True, ignore ``config_file`` and return default
+179.     values for the config parameters.
+180. 
+181.     If ``default_config`` is a dict, merge values with default values and return them
+182.     for the config parameters.
+183. 
+184.     If a path to a ``config_file`` is given, that is different from the default
+185.     location, load the user config from that.
+186. 
+187.     Otherwise look up the config file path in the ``COOKIECUTTER_CONFIG``
+188.     environment variable. If set, load the config from this path. This will
+189.     raise an error if the specified path is not valid.
+190. 
+191.     If the environment variable is not set, try the default config file path
+192.     before falling back to the default config values.
+193.     """
+194.     # Do NOT load a config. Merge provided values with defaults and return them instead
+195.     if default_config and isinstance(default_config, dict):
+196.         result = _normalize_config_paths(merge_configs(DEFAULT_CONFIG, default_config))
+197.         result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
+198.         return result
+199. 
+200.     # Do NOT load a config. Return defaults instead.
+201.     if default_config:
+202.         logger.debug("Force ignoring user config with default_config switch.")
+203.         result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
+204.         result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
+205.         return result
+206. 
+207.     # Load the given config file
+208.     if config_file and config_file is not USER_CONFIG_PATH:
+209.         logger.debug("Loading custom config from %s.", config_file)
+210.         return get_config(config_file)
+211. 
+212.     try:
+213.         # Does the user set up a config environment variable?
+214.         env_config_file = os.environ['COOKIECUTTER_CONFIG']
+215.     except KeyError:
+216.         # Load an optional user config if it exists
+217.         # otherwise return the defaults
+218.         if os.path.exists(USER_CONFIG_PATH):
+219.             logger.debug("Loading config from %s.", USER_CONFIG_PATH)
+220.             return get_config(USER_CONFIG_PATH)
+221.         logger.debug("User config not found. Loading default config.")
+222.         result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
+223.         result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
+224.         return result
+225.     else:
+226.         # There is a config environment variable. Try to load it.
+227.         # Do not check for existence, so invalid file paths raise an error.
+228.         logger.debug("User config not found or not specified. Loading default config.")
+229.         return get_config(env_config_file)
+230.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### 💬 Copilot
+
+I can see the bug. The `_normalize_git_url` function forces `.git` suffix on all abbreviation URLs, which corrupts the Bitbucket abbreviation (`bb: https://bitbucket.org/{0}` → `https://bitbucket.org/{0}.git`) and any custom abbreviations intentionally without `.git`.
+
+Let me fix this by removing the `_normalize_abbreviations` calls:
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py
+
+```
+File /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py
+
+```
+File /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py
+
+```
+File /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py
+
+```
+File /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo/cookiecutter/config.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests:
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**Run tests**
+
+$ docker exec bugbash-70fb3b70 bash -c "cd /repo && python3 -m pytest tests/test_get_config.py::test_get_config tests/test_get_config.py::test_get_config_empty_config_file tests/test_get_config.py::test_get_config_with_defaults tests/test_get_user_config.py::test_default_config_from_env_variable tests/test_get_user_config.py::test_force_default_config tests/test_get_user_config.py::test_get_user_config_nonexistent tests/test_get_user_config.py::test_get_user_config_valid tests/test_get_user_config.py::test_specify_config_path tests/test_get_user_config.py::test_specify_config_values -xvs" 2>&1
+
+<details>
+<summary>41 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 9 items
+
+tests/test_get_config.py::test_get_config PASSED
+tests/test_get_config.py::test_get_config_empty_config_file PASSED
+tests/test_get_config.py::test_get_config_with_defaults PASSED
+tests/test_get_user_config.py::test_default_config_from_env_variable PASSED
+tests/test_get_user_config.py::test_force_default_config PASSED
+tests/test_get_user_config.py::test_get_user_config_nonexistent PASSED
+tests/test_get_user_config.py::test_get_user_config_valid PASSED
+tests/test_get_user_config.py::test_specify_config_path PASSED
+tests/test_get_user_config.py::test_specify_config_values PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.20-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+cookiecutter/__init__.py          2      0   100%
+cookiecutter/cli.py              77     77     0%   3-258
+cookiecutter/config.py           85     14    84%   87-90, 102, 113-114, 144-145, 151-153, 155-156
+cookiecutter/environment.py      23     14    39%   28-43, 51-56, 71
+cookiecutter/exceptions.py       26      4    85%   137-139, 143
+cookiecutter/extensions.py       70     70     0%   3-175
+cookiecutter/find.py             16     16     0%   3-38
+cookiecutter/generate.py        202    202     0%   3-466
+cookiecutter/hooks.py            91     91     0%   3-201
+cookiecutter/log.py              22     22     0%   3-56
+cookiecutter/main.py             74     74     0%   8-215
+cookiecutter/prompt.py          191    191     0%   3-438
+cookiecutter/replay.py           25     25     0%   7-51
+cookiecutter/repository.py       42     42     0%   3-140
+cookiecutter/utils.py            53     31    42%   31-32, 40, 48-53, 62-68, 76-77, 83-89, 94-99, 104-106
+cookiecutter/vcs.py              63     63     0%   3-139
+cookiecutter/zipfile.py          64     64     0%   3-125
+-----------------------------------------------------------
+TOTAL                          1126   1000    11%
+============================== 9 passed in 0.26s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### 💬 Copilot
+
+All 9 tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo && git diff
+
+<details>
+<summary>34 lines</summary>
+
+```diff
+diff --git a/cookiecutter/config.py b/cookiecutter/config.py
+index f055dfe..6862a69 100644
+--- a/cookiecutter/config.py
++++ b/cookiecutter/config.py
+@@ -161,11 +161,6 @@ def get_config(config_path: Path | str) -> dict[str, Any]:
+ 
+     _normalize_config_paths(config_dict)
+ 
+-    if 'abbreviations' in config_dict:
+-        config_dict['abbreviations'] = _normalize_abbreviations(
+-            config_dict['abbreviations']
+-        )
+-
+     return config_dict
+ 
+ 
+@@ -194,14 +189,12 @@ def get_user_config(
+     # Do NOT load a config. Merge provided values with defaults and return them instead
+     if default_config and isinstance(default_config, dict):
+         result = _normalize_config_paths(merge_configs(DEFAULT_CONFIG, default_config))
+-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
+         return result
+ 
+     # Do NOT load a config. Return defaults instead.
+     if default_config:
+         logger.debug("Force ignoring user config with default_config switch.")
+         result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
+-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
+         return result
+ 
+     # Load the given config file
+@@ -220,7 +213,6 @@ def get_user_config(
+             return get_config(USER_CONFIG_PATH)
+         logger.debug("User config not found. Loading default config.")
+         result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
+-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
+         return result
+     else:
+         # There is a config environment variable. Try to load it.
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+**Root cause:** The `_normalize_abbreviations` function was calling `_normalize_git_url` on every abbreviation URL, which forcibly appended `.git` to any URL missing it. This corrupted:
+- The Bitbucket shorthand (`bb: https://bitbucket.org/{0}` → `https://bitbucket.org/{0}.git`)
+- Any custom abbreviations intentionally without `.git`
+
+**Fix:** Removed all 4 calls to `_normalize_abbreviations`, preserving abbreviation URLs exactly as defined. All 9 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
