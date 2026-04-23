@@ -161,11 +161,6 @@ def get_config(config_path: Path | str) -> dict[str, Any]:
 
     _normalize_config_paths(config_dict)
 
-    if 'abbreviations' in config_dict:
-        config_dict['abbreviations'] = _normalize_abbreviations(
-            config_dict['abbreviations']
-        )
-
     return config_dict
 
 
@@ -194,14 +189,12 @@ def get_user_config(
     # Do NOT load a config. Merge provided values with defaults and return them instead
     if default_config and isinstance(default_config, dict):
         result = _normalize_config_paths(merge_configs(DEFAULT_CONFIG, default_config))
-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
         return result
 
     # Do NOT load a config. Return defaults instead.
     if default_config:
         logger.debug("Force ignoring user config with default_config switch.")
         result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
         return result
 
     # Load the given config file
@@ -220,7 +213,6 @@ def get_user_config(
             return get_config(USER_CONFIG_PATH)
         logger.debug("User config not found. Loading default config.")
         result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
         return result
     else:
         # There is a config environment variable. Try to load it.

@@ -1,0 +1,53 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo  (read & edit files here)
+- Docker container: bugbash-70fb3b70  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Bitbucket and custom shorthand URLs broken after upgrade
+
+I just upgraded to the latest version and my workflow using the `bb:` shorthand for Bitbucket repos is broken. I've been using cookiecutter with a config file that defines some custom abbreviation shortcuts for our internal repos, and also the built-in Bitbucket shorthand.
+
+Before the upgrade, running something like `cookiecutter bb:myteam/our-template` would clone from `https://bitbucket.org/myteam/our-template` which is the correct URL for our Bitbucket repos. Now it seems like the URL is getting mangled somehow - it's trying to hit a different URL that doesn't resolve properly. Our CI pipeline that generates new microservices from templates is now failing.
+
+Similarly, I have a custom abbreviation in my `.cookiecutterrc` that points to a specific GitHub repo without the `.git` extension (because we use it with a redirect), and that's also broken now. The URL I configured is not what's actually being used when cloning.
+
+I'm not sure what changed but it feels like something in how the configuration file is being processed is different. Maybe there was a dependency update that changed the YAML parser behavior? Or perhaps something about how URLs are being handled internally?
+
+Our setup:
+- Ubuntu 22.04
+- Python 3.10
+- Config file with custom abbreviations defined
+
+This is blocking our team's project scaffolding workflow. The GitHub shorthand (`gh:`) still seems to work fine, which is weird - it's only certain shortcuts that are affected.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-70fb3b70 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-70fb3b70 bash -c "cd /repo && python3 -m pytest tests/test_get_config.py::test_get_config tests/test_get_config.py::test_get_config_empty_config_file tests/test_get_config.py::test_get_config_with_defaults tests/test_get_user_config.py::test_default_config_from_env_variable tests/test_get_user_config.py::test_force_default_config tests/test_get_user_config.py::test_get_user_config_nonexistent tests/test_get_user_config.py::test_get_user_config_valid tests/test_get_user_config.py::test_specify_config_path tests/test_get_user_config.py::test_specify_config_values -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-70fb3b70 bash -c "cd /repo && python3 -m pytest tests/test_get_config.py::test_get_config tests/test_get_config.py::test_get_config_empty_config_file tests/test_get_config.py::test_get_config_with_defaults tests/test_get_user_config.py::test_default_config_from_env_variable tests/test_get_user_config.py::test_force_default_config tests/test_get_user_config.py::test_get_user_config_nonexistent tests/test_get_user_config.py::test_get_user_config_valid tests/test_get_user_config.py::test_specify_config_path tests/test_get_user_config.py::test_specify_config_values -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__cookiecutter__abbreviation-url-normalization__data-handling__c9349834_claude-opus-4.6_gqm8h68h/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
