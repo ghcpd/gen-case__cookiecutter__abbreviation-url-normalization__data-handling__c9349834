@@ -39,8 +39,7 @@ def expand_abbreviations(template: str, abbreviations: dict[str, str]) -> str:
     """Expand abbreviations in a template name.
 
     :param template: The project template name.
-    :param abbreviations: Abbreviation definitions. URL templates are expected
-        to be normalized (e.g., with consistent .git suffix) by the config layer.
+    :param abbreviations: Abbreviation definitions.
     """
     if template in abbreviations:
         return abbreviations[template]

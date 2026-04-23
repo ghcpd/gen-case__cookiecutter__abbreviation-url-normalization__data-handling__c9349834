@@ -74,34 +74,6 @@ def _normalize_config_paths(config_dict: dict[str, Any]) -> dict[str, Any]:
     return config_dict
 
 
-def _normalize_git_url(url: str) -> str:
-    """Ensure a Git repository URL ends with .git for consistency.
-
-    Many Git hosting services accept URLs both with and without the .git
-    suffix. Normalizing to always include .git ensures consistent behavior
-    across cloning operations.
-
-    :param url: The repository URL template to normalize.
-    :return: The normalized URL template.
-    """
-    git_schemes = ('https://', 'http://', 'git://', 'ssh://')
-    if isinstance(url, str) and url.startswith(git_schemes) and not url.endswith('.git'):
-        return url + '.git'
-    return url
-
-
-def _normalize_abbreviations(abbreviations: dict[str, str]) -> dict[str, str]:
-    """Normalize all abbreviation URL templates for consistency.
-
-    Ensures that all Git hosting abbreviation URLs have a .git suffix,
-    following the convention used by GitHub and GitLab abbreviations.
-
-    :param abbreviations: A dict mapping abbreviation prefixes to URL templates.
-    :return: The normalized abbreviation dict.
-    """
-    return {key: _normalize_git_url(url) for key, url in abbreviations.items()}
-
-
 def _validate_config_keys(config_dict: dict[str, Any], config_path: str = '') -> None:
     """Warn about unrecognized top-level configuration keys.
 
@@ -161,11 +133,6 @@ def get_config(config_path: Path | str) -> dict[str, Any]:
 
     _normalize_config_paths(config_dict)
 
-    if 'abbreviations' in config_dict:
-        config_dict['abbreviations'] = _normalize_abbreviations(
-            config_dict['abbreviations']
-        )
-
     return config_dict
 
 
@@ -193,16 +160,12 @@ def get_user_config(
     """
     # Do NOT load a config. Merge provided values with defaults and return them instead
     if default_config and isinstance(default_config, dict):
-        result = _normalize_config_paths(merge_configs(DEFAULT_CONFIG, default_config))
-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
-        return result
+        return _normalize_config_paths(merge_configs(DEFAULT_CONFIG, default_config))
 
     # Do NOT load a config. Return defaults instead.
     if default_config:
         logger.debug("Force ignoring user config with default_config switch.")
-        result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
-        return result
+        return _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
 
     # Load the given config file
     if config_file and config_file is not USER_CONFIG_PATH:
@@ -219,9 +182,7 @@ def get_user_config(
             logger.debug("Loading config from %s.", USER_CONFIG_PATH)
             return get_config(USER_CONFIG_PATH)
         logger.debug("User config not found. Loading default config.")
-        result = _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
-        result['abbreviations'] = _normalize_abbreviations(result['abbreviations'])
-        return result
+        return _normalize_config_paths(copy.copy(DEFAULT_CONFIG))
     else:
         # There is a config environment variable. Try to load it.
         # Do not check for existence, so invalid file paths raise an error.
